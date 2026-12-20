@@ -1,0 +1,50 @@
+{
+  "name": "cats-cradle",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Cat's Cradle: the digital string game (PWA + Capacitor)",
+  "scripts": {
+    "test": "node tests/engine.test.js",
+    "icons": "python3 tools/make_icons.py",
+    "sync": "npx cap sync",
+    "desktop": "electron .",
+    "dist:desktop": "electron-builder --publish never"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "main": "desktop/main.js",
+  "author": "Cats Cradle",
+  "build": {
+    "appId": "com.example.catscradle",
+    "productName": "Cats Cradle",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**",
+      "www/**"
+    ],
+    "win": {
+      "icon": "www/icons/icon-512.png",
+      "target": "nsis"
+    },
+    "mac": {
+      "icon": "www/icons/icon-512.png",
+      "category": "public.app-category.games"
+    },
+    "linux": {
+      "icon": "www/icons/icon-512.png",
+      "target": "AppImage",
+      "category": "Game"
+    }
+  }
+}
